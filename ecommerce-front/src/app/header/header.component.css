@@ -1,0 +1,53 @@
+.navbar {
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #0057b8 0%, #fbb040 100%);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.container {
+  max-width: 100vw;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.logo-img {
+  background: transparent;
+  margin-left: 1.5rem;
+}
+
+.bi-cart,
+.bi-person-circle {
+  color: #fff !important;
+}
+
+.carrito-icono-wrapper {
+  display: inline-block;
+  position: relative;
+  border-radius: 50%;
+  padding: 8px;
+}
+
+.carrito-icono-wrapper .bi-cart {
+  vertical-align: middle;
+}
+
+.navbar-nav {
+  margin-left: 0 !important;
+}
+
+.navbar .container {
+  justify-content: flex-start !important;
+}
+
+.header-icons {
+  gap: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.dropdown-toggle::after {
+  border-top-color: #fff !important;
+}
+
+ 

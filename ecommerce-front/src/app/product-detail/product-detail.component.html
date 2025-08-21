@@ -1,0 +1,28 @@
+<div *ngIf="product; else notFound" class="product-detail-visual-bg">
+  <div class="product-detail-visual-card">
+    <div class="product-detail-visual-img-wrap">
+      <img [src]="product.imageUrl" [alt]="product.name" class="product-detail-visual-img">
+    </div>
+    <div class="product-detail-visual-content">
+      <h2 class="product-detail-visual-title">{{ product.name }}</h2>
+      <div class="product-detail-visual-info">
+        <p><span class="label">Descripción:</span> {{ product.description }}</p>
+        <p><span class="label">Precio:</span> <span class="price">${{ product.price.toFixed(2) }}</span></p>
+        <p><span class="label">Categoría:</span> {{ product.category }}</p>
+        <p><span class="label">Stock:</span> <span [ngClass]="product.stock > 0 ? 'stock-ok' : 'stock-bad'">{{ product.stock }}</span></p>
+      </div>
+      <div *ngIf="successMessage" class="alert alert-success mt-3" role="alert">
+        {{ successMessage }}
+      </div>
+      <div class="product-detail-visual-actions">
+        <a class="btn btn-warning me-2" [routerLink]="['/editar-producto', product.id]">Editar</a>
+        <button class="btn btn-danger me-2" (click)="eliminarProducto()">Eliminar</button>
+        <button class="btn btn-primary" (click)="volverAProductos()">Volver a productos</button>
+      </div>
+    </div>
+  </div>
+</div>
+<ng-template #notFound>
+  <div class="alert alert-danger">Producto no encontrado.</div>
+  <button class="btn btn-primary mt-3" (click)="volverAProductos()">Volver a productos</button>
+</ng-template>

@@ -1,0 +1,9 @@
+<ng-container *ngIf="!isLoginRoute()">
+  <app-header></app-header>
+</ng-container>
+<main [ngClass]="{ 'container py-4': !isLoginRoute(), 'p-0': isLoginRoute() }">
+  <router-outlet></router-outlet>
+</main>
+<ng-container *ngIf="!isLoginRoute()">
+  <app-footer></app-footer>
+</ng-container>

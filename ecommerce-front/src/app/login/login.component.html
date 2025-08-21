@@ -1,0 +1,29 @@
+<div class="login-bg">
+  <div class="login-container">
+    <img src="assets/LogoYankee.png" alt="Logo" class="login-logo">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <h2 class="login-title">¡Te extrañamos!</h2>
+      <div class="mb-3">
+        <input type="email" class="form-control login-input" formControlName="email" placeholder="Correo electrónico">
+        <div class="text-danger" *ngIf="submitted && loginForm.get('email')?.invalid">
+          Ingresa un correo válido.
+        </div>
+      </div>
+      <div class="mb-3 password-input-group">
+        <input [type]="showPassword ? 'text' : 'password'" class="form-control login-input" formControlName="password" placeholder="Contraseña">
+        <button type="button" class="password-toggle" (click)="showPassword = !showPassword" tabindex="-1">
+          <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+        </button>
+        <div class="text-danger" *ngIf="submitted && loginForm.get('password')?.invalid">
+          La contraseña debe tener al menos 6 caracteres.
+        </div>
+      </div>
+      <button type="submit" class="btn login-btn w-100">Iniciar sesión</button>
+      <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+      <div class="login-links d-flex justify-content-between mt-3 w-100">
+        <a href="#" class="login-link">¿Olvidaste tu contraseña?</a>
+        <a href="#" class="login-link">Registrarse</a>
+      </div>
+    </form>
+  </div>
+</div> 

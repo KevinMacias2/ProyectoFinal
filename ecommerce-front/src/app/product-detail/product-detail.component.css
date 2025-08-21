@@ -1,0 +1,130 @@
+.product-detail-visual-bg {
+  min-height: 100vh;
+  background: #f7f8fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 0;
+}
+.product-detail-visual-card {
+  background: #fff;
+  border-radius: 2rem;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.13);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+  max-width: 800px;
+  width: 100%;
+  gap: 2.5rem;
+}
+.product-detail-visual-img-wrap {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, #e3f0ff 60%, #fbb040 100%);
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 18px 0 rgba(0, 87, 184, 0.10);
+  padding: 1.5rem;
+  min-width: 280px;
+  max-width: 340px;
+}
+.product-detail-visual-img {
+  width: 100%;
+  max-width: 320px;
+  height: 260px;
+  object-fit: contain;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.08);
+}
+.product-detail-visual-content {
+  flex: 2 1 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.product-detail-visual-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0057b8;
+  margin-bottom: 1.2rem;
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+.product-detail-visual-info {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+.product-detail-visual-info .label {
+  font-weight: 700;
+  color: #0057b8;
+  margin-right: 0.3rem;
+}
+.product-detail-visual-info .price {
+  color: #fff;
+  background: linear-gradient(90deg, #0057b8 60%, #36a2e0 100%);
+  padding: 0.18rem 0.9rem;
+  border-radius: 1.2rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  margin-left: 0.3rem;
+  border: 2px solid #fbb040;
+}
+.product-detail-visual-info .stock-ok {
+  color: #1bbf3a;
+  background: #e8fbe8;
+  border-radius: 0.7rem;
+  padding: 0.18rem 0.7rem;
+  font-weight: 600;
+  margin-left: 0.3rem;
+}
+.product-detail-visual-info .stock-bad {
+  color: #fff;
+  background: #dc3545;
+  border-radius: 0.7rem;
+  padding: 0.18rem 0.7rem;
+  font-weight: 700;
+  margin-left: 0.3rem;
+}
+.product-detail-visual-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+@media (max-width: 900px) {
+  .product-detail-visual-card {
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0.7rem;
+    gap: 1.5rem;
+  }
+  .product-detail-visual-img-wrap {
+    min-width: 180px;
+    max-width: 100%;
+    padding: 1rem;
+  }
+  .product-detail-visual-img {
+    height: 180px;
+    max-width: 220px;
+  }
+  .product-detail-visual-content {
+    width: 100%;
+    align-items: center;
+  }
+  .product-detail-visual-title {
+    text-align: center;
+    font-size: 1.5rem;
+  }
+  .product-detail-visual-info {
+    text-align: center;
+    font-size: 1rem;
+  }
+  .product-detail-visual-actions {
+    justify-content: center;
+    width: 100%;
+  }
+}

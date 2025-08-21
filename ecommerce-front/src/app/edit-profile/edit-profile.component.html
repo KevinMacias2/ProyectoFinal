@@ -1,0 +1,48 @@
+<div class="edit-profile-container">
+  <h2>Editar perfil</h2>
+
+  <div *ngIf="successMessage" class="alert alert-success" role="alert">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label>Nombre</label>
+      <input type="text" class="form-control" formControlName="nombre">
+      <div class="text-danger" *ngIf="profileForm.get('nombre')?.invalid && profileForm.get('nombre')?.touched">El nombre es obligatorio.</div>
+    </div>
+    <div class="mb-3">
+      <label>Apellido paterno</label>
+      <input type="text" class="form-control" formControlName="apellidoPaterno">
+      <div class="text-danger" *ngIf="profileForm.get('apellidoPaterno')?.invalid && profileForm.get('apellidoPaterno')?.touched">El apellido paterno es obligatorio.</div>
+    </div>
+    <div class="mb-3">
+      <label>Apellido materno</label>
+      <input type="text" class="form-control" formControlName="apellidoMaterno">
+      <div class="text-danger" *ngIf="profileForm.get('apellidoMaterno')?.invalid && profileForm.get('apellidoMaterno')?.touched">El apellido materno es obligatorio.</div>
+    </div>
+    <div class="mb-3">
+      <label>Correo</label>
+      <input type="email" class="form-control" formControlName="correo">
+      <div class="text-danger" *ngIf="profileForm.get('correo')?.invalid && profileForm.get('correo')?.touched">Correo válido requerido.</div>
+    </div>
+    <div class="mb-3">
+      <label>Celular</label>
+      <input type="tel" class="form-control" formControlName="celular" maxlength="10">
+      <div class="text-danger" *ngIf="profileForm.get('celular')?.invalid && profileForm.get('celular')?.touched">Celular válido requerido (10 dígitos).</div>
+    </div>
+    <div class="mb-3">
+      <label>Imagen</label>
+      <input type="file" class="form-control" (change)="onFileChange($event)" accept="image/*">
+      <div class="text-danger" *ngIf="profileForm.get('imagen')?.invalid && profileForm.get('imagen')?.touched">La imagen es obligatoria.</div>
+      <div *ngIf="imagenPreview" class="mt-2">
+        <label>Previsualización:</label><br>
+        <img [src]="imagenPreview" alt="Previsualización" style="max-width: 200px; max-height: 200px;">
+      </div>
+    </div>
+    <button class="btn btn-primary" type="submit" [disabled]="profileForm.invalid">Guardar cambios</button>
+  </form>
+</div>
